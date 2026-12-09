@@ -23,6 +23,7 @@ import {
   getNodesBounds,
   getViewportForBounds,
   type NodeMouseHandler,
+  type Node
 } from "@xyflow/react";
 
 import CustomNode from "./CustomReactFlowNode";
@@ -108,6 +109,13 @@ const GraphView = ({
     registerNavigateMatch(navigateMatch);
   }, [navigateMatch, registerNavigateMatch]);
 
+  const handleMove = (event:React.MouseEvent,node:Node)=>{
+    setSelectedNode({
+        id: node.id,
+        data: node.data,
+      })
+    setOpenNodeDetailsPopup(false);
+  }
   const onNodeClick: NodeMouseHandler = useCallback((_event, node) => {
     if (selectedNode?.id === node.id) {
       setOpenNodeDetailsPopup(true);
@@ -523,6 +531,7 @@ const GraphView = ({
         nodeTypes={nodeTypes}
         minZoom={0.05}
         maxZoom={5}
+        onNodeDrag={handleMove}
         onEdgeMouseEnter={(_, edge) => setHoveredEdgeId(edge.id)}
         onEdgeMouseLeave={() => setHoveredEdgeId(null)}
         onPaneClick={() => {
